@@ -1,0 +1,39 @@
+# NightMedic
+
+NightMedic watches the Git index for broken relative links in Markdown. A maintainer can review small diffs in the morning without giving a model write access to the repository.
+
+## Run locally
+
+Use Node 24 or 26, Git and Ollama. Run these commands from the repository root with Ollama running.
+
+```sh
+ollama pull qwen2.5-coder:7b
+npm ci
+npm test
+npm run typecheck
+npm run validate
+npm run probe
+npm start
+```
+
+The sample in examples/handbook.md deliberately links to an old onboarding path. The correct file lives in docs/. A checkout includes tracked files in the Git index. Stage any changes you want checked. Untracked files and unstaged changes are excluded.
+
+## What happens during a shift
+
+1. The host enumerates regular text files in the index. It scans simple inline relative file links in Markdown files up to 512 KB. It skips unsupported paths, external URLs and images. This is a conservative subset of Markdown. It does not verify heading anchors.
+2. A matching basename gives a candidate only if it is unique. Two Omega agents use local Qwen. Triage proposes FIX or HOLD. Review receives that decision and evaluates the candidate. Only FIX followed by PASS can yield a patch.
+3. The host rechecks the document and writes a separate diff per finding to runs/. It never pushes, commits or edits the source automatically. Inspect the diffs manually. Rerun after applying any changes.
+4. SQLite stores immutable step results in runs/state.sqlite, independent of Omega chat memory. Start one runner per checkout. Restart with the same database to reuse completed steps. A model call interrupted before its result is committed may be retried.
+
+Run `npm run night` for at least six hours of scheduled scans, five minutes apart. Keep the machine awake. Each scan checks the index again. Previously completed findings are cached. A quiet index produces monitoring records, not new repairs. Use a separate checkout for crash demonstrations. Create runs/STOP for a graceful stop at the next scan boundary.
+
+Inspect runs/morning.md and runs/events.jsonl. The report covers the database history. Use start and end timestamps for each individual run. Check for error events and review logs for sensitive paths before sharing. Never combine interrupted shifts as proof of an uninterrupted run.
+
+## Recovery demo
+
+On a fresh checkout, run npm start and terminate the process after the triage line appears, before review finishes. Restart npm start. The same job should start at review. Inspect the timestamps in the event log. The automated test uses a simulated interruption with deterministic decisions. Use a real stop and restart for the demo.
+
+## Development and limits
+
+Tirion with local Qwen generated the initial repair engine. Codex assisted with setup, integration, tests and review. Omega coordinates model calls through the core runtime. The host handles scheduling and checkpoints. No model has shell tools. This project does not automatically verify a SonarQube gate or merge changes. Review the public project on [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-).
+Scheduled runs use runs/night/ for a separate database, report, patches and event log. To validate an individual patch without applying it, use `git apply --check --unidiff-zero path/to/file.diff`.

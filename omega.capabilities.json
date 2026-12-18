@@ -1,0 +1,8 @@
+{
+  "protocol": "omega-project-capabilities/v0",
+  "tools": [],
+  "skills": [],
+  "metadata": {
+    "description": "No agent access to filesystem or shell"
+  }
+}
