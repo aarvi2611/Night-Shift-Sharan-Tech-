@@ -1,6 +1,6 @@
 # NightMedic
 
-[Watch or download the 2:45 demo](https://raw.githubusercontent.com/aarvi2611/Night-Shift-Sharan-Tech-/main/demo/NightMedic.mp4) · [English captions](demo/NightMedic.srt) · [Six-hour log](evidence/night-shift.jsonl) · [Quality gate](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-&branch=main)
+[Watch or download the 2:45 demo](https://raw.githubusercontent.com/aarvi2611/Night-Shift-Sharan-Tech-/main/demo/NightMedic.mp4) · [English captions](demo/NightMedic.srt) · [Six-hour log](runs/night-shift.jsonl) · [Quality gate](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-&branch=main)
 
 NightMedic watches the Git index for broken relative links in Markdown. A maintainer can review small diffs in the morning without giving a model write access to the repository.
 
@@ -44,6 +44,6 @@ Scheduled runs use runs/night/ for a separate database, report, patches and even
 
 [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-) · [CI checks](https://github.com/aarvi2611/Night-Shift-Sharan-Tech-/actions/workflows/quality.yml)
 
-On December 18, 2026, the [unattended run](evidence/night-shift.jsonl) went from 12:26:06 to 18:26:07 UTC. The host scanned the Git index 73 times. One new finding triggered the two agents. Unchanged findings reused the saved result. Review the [morning report](evidence/morning.md) and [proposed patch](evidence/b64a50903825891f.diff).
+On December 18, 2026, the [unattended run](runs/night-shift.jsonl) went from 12:26:06 to 18:26:07 UTC. The host scanned the Git index 73 times. One new finding triggered the two agents. Unchanged findings reused the saved result. Review the [morning report](evidence/morning.md) and [proposed patch](evidence/b64a50903825891f.diff).
 
 The [separate recovery log](evidence/recovery.jsonl) shows one triage, two starts and one review. In a fresh checkout after npm ci, run `node scripts/recovery-demo.mjs` to terminate a child process after triage, restart it and assert the exact event sequence. The six-hour run and recovery demo used commit 54f3302.
