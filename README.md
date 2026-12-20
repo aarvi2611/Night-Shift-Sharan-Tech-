@@ -1,5 +1,7 @@
 # NightMedic
 
+[Watch or download the 2:45 demo](https://raw.githubusercontent.com/aarvi2611/Night-Shift-Sharan-Tech-/main/demo/NightMedic.mp4) · [English captions](demo/NightMedic.srt) · [Six-hour log](evidence/night-shift.jsonl) · [Quality gate](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-&branch=main)
+
 NightMedic watches the Git index for broken relative links in Markdown. A maintainer can review small diffs in the morning without giving a model write access to the repository.
 
 ## Run locally
@@ -31,11 +33,11 @@ Inspect runs/morning.md and runs/events.jsonl. The report covers the database hi
 
 ## Recovery demo
 
-On a fresh checkout, run npm start and terminate the process after the triage line appears, before review finishes. Restart npm start. The same job should start at review. Inspect the timestamps in the event log. The automated test uses a simulated interruption with deterministic decisions. Use a real stop and restart for the demo.
+On a fresh checkout, run npm start and terminate the process after the triage line appears, before review finishes. Restart npm start. The same job should start at review. Inspect the timestamps in the event log. The unit test simulates an interruption with deterministic decisions. The separate recovery harness terminates a real child process. The narrated video replays those logged events.
 
 ## Development and limits
 
-Tirion with local Qwen generated the initial repair engine. Codex assisted with setup, integration, tests and review. Omega coordinates model calls through the core runtime. The host handles scheduling and checkpoints. No model has shell tools. This project does not automatically verify a SonarQube gate or merge changes. Review the public project on [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-).
+Tirion with local Qwen generated the initial repair engine. Codex assisted with setup, integration, tests and review. Omega coordinates model calls through the core runtime. The host handles scheduling and checkpoints. No model has shell tools. GitHub Actions runs the tests and waits for the SonarQube Cloud quality gate on pushes to main. The local runner never merges changes. Review the public project on [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-).
 Scheduled runs use runs/night/ for a separate database, report, patches and event log. To validate an individual patch without applying it, use `git apply --check --unidiff-zero path/to/file.diff`.
 
 ## Night Shift evidence

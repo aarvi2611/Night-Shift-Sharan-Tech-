@@ -1,0 +1,147 @@
+1
+00:00:00,700 --> 00:00:04,689
+Meet NightMedic. A developer opens the handbook, clicks
+
+2
+00:00:04,689 --> 00:00:08,678
+the onboarding link, and lands on a missing page.
+
+3
+00:00:10,546 --> 00:00:13,515
+We deliberately moved the sample page into
+
+4
+00:00:13,515 --> 00:00:16,484
+the docs folder. NightMedic finds the broken link
+
+5
+00:00:16,484 --> 00:00:19,453
+and proposes a repair while the team sleeps.
+
+6
+00:00:20,700 --> 00:00:24,540
+We asked Tirion, running local Qwen, to draft
+
+7
+00:00:24,540 --> 00:00:28,381
+the scanning and repair functions. This is the
+
+8
+00:00:28,381 --> 00:00:32,222
+actual first draft. Look closely at the exclamation mark.
+
+9
+00:00:34,700 --> 00:00:38,740
+That pattern found images instead of ordinary links. The
+
+10
+00:00:38,740 --> 00:00:42,781
+draft also guessed the line number from a character offset.
+
+11
+00:00:42,781 --> 00:00:46,822
+We corrected both issues with Codex and added regression tests.
+
+12
+00:00:50,700 --> 00:00:54,217
+Two agents run on Omega. They share
+
+13
+00:00:54,217 --> 00:00:57,735
+one local model, but use different instructions. Neither
+
+14
+00:00:57,735 --> 00:01:01,252
+agent can run shell commands or write files.
+
+15
+00:01:02,288 --> 00:01:06,096
+The first agent recommends a fix only when
+
+16
+00:01:06,096 --> 00:01:09,903
+one tracked file matches. The reviewer sees that decision
+
+17
+00:01:09,903 --> 00:01:13,711
+and checks the replacement. Here, the reviewer returned pass.
+
+18
+00:01:14,326 --> 00:01:18,108
+The host scans the proposed change again.
+
+19
+00:01:18,108 --> 00:01:21,891
+Notice how the destination changes, but the setup
+
+20
+00:01:21,891 --> 00:01:25,673
+anchor stays intact. The original handbook remains untouched.
+
+21
+00:01:26,176 --> 00:01:30,058
+Now for the crash test. In a separate checkout,
+
+22
+00:01:30,058 --> 00:01:33,941
+this script starts a real process. As soon as
+
+23
+00:01:33,941 --> 00:01:37,823
+triage saves its decision, the script kills that process.
+
+24
+00:01:38,588 --> 00:01:42,196
+Watch the two start events. The first process
+
+25
+00:01:42,196 --> 00:01:45,803
+stops after triage. The second process reads the
+
+26
+00:01:45,803 --> 00:01:49,411
+saved decision from SQLite and goes straight to review.
+
+27
+00:01:50,648 --> 00:01:53,882
+The same job produced just one completed
+
+28
+00:01:53,882 --> 00:01:57,117
+repair. We checked the event order automatically. A
+
+29
+00:01:57,117 --> 00:02:00,351
+repeated triage step would have failed the test.
+
+30
+00:02:01,700 --> 00:02:05,572
+Our unattended run lasted six hours. The runner
+
+31
+00:02:05,572 --> 00:02:09,445
+checked the Git index 73 times, about once
+
+32
+00:02:09,445 --> 00:02:13,317
+every five minutes. Only one finding needed agent review.
+
+33
+00:02:16,700 --> 00:02:20,454
+All seven tests passed. We fixed how the
+
+34
+00:02:20,454 --> 00:02:24,208
+runner locates Git. SonarQube Cloud passed the quality gate
+
+35
+00:02:24,208 --> 00:02:27,962
+on main, with eighty percent coverage on new code.
+
+36
+00:02:31,700 --> 00:02:36,806
+In the morning, a maintainer can inspect the patch before applying
+
+37
+00:02:36,806 --> 00:02:41,912
+it. Ambiguous links stay open for review. Explore NightMedic on GitHub.
