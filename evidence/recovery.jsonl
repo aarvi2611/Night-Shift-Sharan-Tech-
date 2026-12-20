@@ -1,0 +1,7 @@
+{"id":1,"at":"2026-12-18T12:26:33.868Z","job":"1797596793868","stage":"start","detail":{"hours":0}}
+{"id":2,"at":"2026-12-18T12:26:35.514Z","job":"b64a50903825891f69f07513dc2971731c3681f4b55d3ed2ee309953fe3285ba","stage":"triage","detail":"FIX"}
+{"id":3,"at":"2026-12-18T12:26:41.253Z","job":"1797596801252","stage":"start","detail":{"hours":0}}
+{"id":4,"at":"2026-12-18T12:26:42.978Z","job":"b64a50903825891f69f07513dc2971731c3681f4b55d3ed2ee309953fe3285ba","stage":"review","detail":"PASS"}
+{"id":5,"at":"2026-12-18T12:26:42.982Z","job":"b64a50903825891f69f07513dc2971731c3681f4b55d3ed2ee309953fe3285ba","stage":"done","detail":{"file":"examples/handbook.md","line":5,"oldPath":"archive/onboarding.md#setup","newPath":"../docs/onboarding.md#setup","patch":"b64a50903825891f.diff"}}
+{"id":6,"at":"2026-12-18T12:26:42.985Z","job":"1797596801262","stage":"scan","detail":{"count":3,"issues":1,"index":"c964cac5564ed2c760ef28131e2d6e99729950f13a1ae0db0f7809848d9701c5"}}
+{"id":7,"at":"2026-12-18T12:26:42.991Z","job":"1797596801252","stage":"end","detail":{"elapsedMs":1739}}

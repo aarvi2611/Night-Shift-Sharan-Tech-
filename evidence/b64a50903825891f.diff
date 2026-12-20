@@ -1,0 +1,5 @@
+--- a/examples/handbook.md
++++ b/examples/handbook.md
+@@ -5 +5 @@
+-[Developer onboarding](archive/onboarding.md#setup)
++[Developer onboarding](../docs/onboarding.md#setup)

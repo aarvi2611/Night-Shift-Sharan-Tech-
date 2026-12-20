@@ -37,3 +37,10 @@ On a fresh checkout, run npm start and terminate the process after the triage li
 
 Tirion with local Qwen generated the initial repair engine. Codex assisted with setup, integration, tests and review. Omega coordinates model calls through the core runtime. The host handles scheduling and checkpoints. No model has shell tools. This project does not automatically verify a SonarQube gate or merge changes. Review the public project on [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-).
 Scheduled runs use runs/night/ for a separate database, report, patches and event log. To validate an individual patch without applying it, use `git apply --check --unidiff-zero path/to/file.diff`.
+## Night Shift evidence
+
+[SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-) · [CI checks](https://github.com/aarvi2611/Night-Shift-Sharan-Tech-/actions/workflows/quality.yml)
+
+On December 18, 2026, the [unattended run](evidence/night-shift.jsonl) went from 12:26:06 to 18:26:07 UTC. The host scanned the Git index 73 times. One new finding triggered the two agents. Unchanged findings reused the saved result. Review the [morning report](evidence/morning.md) and [proposed patch](evidence/b64a50903825891f.diff).
+
+The [separate recovery log](evidence/recovery.jsonl) shows one triage, two starts and one review. In a fresh checkout after npm ci, run `node scripts/recovery-demo.mjs` to terminate a child process after triage, restart it and assert the exact event sequence. The six-hour run and recovery demo used commit 54f3302.
