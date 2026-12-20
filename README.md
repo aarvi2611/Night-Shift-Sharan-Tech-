@@ -4,7 +4,7 @@ NightMedic watches the Git index for broken relative links in Markdown. A mainta
 
 ## Run locally
 
-Use Node 24 or 26, Git and Ollama. Run these commands from the repository root with Ollama running.
+Use Node 24 or 26, Git and Ollama. Install Git at C:/Program Files/Git/cmd/git.exe on Windows or /usr/bin/git on Linux and macOS. The runner uses a fixed path to avoid executing an unintended program. Install the Omega CLI with `npm install -g @future-agi/omega@1.5.0` for the optional validate command. Run these commands from the repository root with Ollama running.
 
 ```sh
 ollama pull qwen2.5-coder:7b
@@ -37,6 +37,7 @@ On a fresh checkout, run npm start and terminate the process after the triage li
 
 Tirion with local Qwen generated the initial repair engine. Codex assisted with setup, integration, tests and review. Omega coordinates model calls through the core runtime. The host handles scheduling and checkpoints. No model has shell tools. This project does not automatically verify a SonarQube gate or merge changes. Review the public project on [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-).
 Scheduled runs use runs/night/ for a separate database, report, patches and event log. To validate an individual patch without applying it, use `git apply --check --unidiff-zero path/to/file.diff`.
+
 ## Night Shift evidence
 
 [SonarQube Cloud](https://sonarcloud.io/dashboard?id=aarvi2611_Night-Shift-Sharan-Tech-) · [CI checks](https://github.com/aarvi2611/Night-Shift-Sharan-Tech-/actions/workflows/quality.yml)

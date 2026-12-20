@@ -4,7 +4,7 @@ import {mkdtempSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {scan} from './engine.mjs'
-import {ledger,inspect} from './shift.mjs'
+import {ledger,inspect,snapshot} from './shift.mjs'
 const file='guide/start.md',files=[file,'docs/help.md']
 const source='Welcome\n[Help](old/help.md#setup)\n'
 test('relative repair and fragment',()=>{
@@ -43,4 +43,26 @@ test('review veto blocks patch',async()=>{
  db.report()
  db.close()
  assert.match(readFileSync(join(dir,'morning.md'),'utf8'),/0 proposed repairs/)
+})
+
+test('read only tracked files from the Git index',()=>{
+ const index=snapshot()
+ assert.ok(index.has('examples/handbook.md'))
+ assert.ok(index.has('docs/onboarding.md'))
+ assert.equal(index.has('runs/state.sqlite'),false)
+})
+test('verify the uninterrupted shift and separate crash evidence',()=>{
+ const events=name=>readFileSync('evidence/'+name+'.jsonl','utf8').trim().split(/\r?\n/).map(row=>JSON.parse(row))
+ const rows=events('night-shift')
+ assert.equal(rows[0].stage,'start')
+ assert.equal(rows.at(-1).stage,'end')
+ assert.equal(rows.at(-1).job,rows[0].job)
+ assert.ok(Date.parse(rows.at(-1).at)-Date.parse(rows[0].at)>=21600000)
+ assert.equal(rows.filter(r=>r.stage==='scan').length,73)
+ assert.equal(rows.filter(r=>r.stage==='error').length,0)
+ for(let i=1;i<rows.length;i++){
+  const gap=Date.parse(rows[i].at)-Date.parse(rows[i-1].at)
+  assert.ok(gap>=0 && gap<360000)
+ }
+ assert.deepEqual(events('recovery').map(r=>r.stage),['start','triage','start','review','done','scan','end'])
 })

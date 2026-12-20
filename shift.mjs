@@ -1,14 +1,15 @@
 import {DatabaseSync} from 'node:sqlite'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs'
+import {mkdirSync,writeFileSync,existsSync} from 'node:fs'
 import {setTimeout as pause} from 'node:timers/promises'
 import {scan,repair} from './engine.mjs'
 import {decide} from './quickstart.ts'
 import {pathToFileURL} from 'node:url'
 
 const hash=s=>createHash('sha256').update(s).digest('hex')
-const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024})
+const gitExecutable=process.platform==='win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git'
+const git=(...args)=>execFileSync(gitExecutable,args,{encoding:'utf8',maxBuffer:16*1024*1024})
 export function snapshot(){
  const files=new Map()
  for(const record of git('ls-files','--stage','-z').split('\0')){
